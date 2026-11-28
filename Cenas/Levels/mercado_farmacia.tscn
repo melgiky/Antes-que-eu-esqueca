@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1qoe2t8sx4qy"]
+
+[ext_resource type="PackedScene" uid="uid://8djrwxoyc0yj" path="res://Cenas/Player/luiz.tscn" id="1_cvfj8"]
+
+[node name="mercado_farmacia" type="Node2D" unique_id=1139128123]
+
+[node name="luiz" parent="." unique_id=863746214 instance=ExtResource("1_cvfj8")]

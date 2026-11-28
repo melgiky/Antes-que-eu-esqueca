@@ -5,6 +5,7 @@ extends Node2D
 @onready var peca_preta: Sprite2D = $"PeçaPreta"
 @onready var tabuleiro: Sprite2D = $Tabuleiro
 @onready var sinal_movimento: ColorRect = $Sinal_movimento
+@onready var texto: Label = $Panel/texto
 
 const TAMANHO_TABULEIRO := 507
 const TAMANHO_CASA := 63.37
