@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://copkohymf7oo2"
-path="res://.godot/imported/botao-tabuleiro-hover.png-ff06038621b5231b68ef5af4bb7baaaa.ctex"
+uid="uid://erinhxi4u7di"
+path="res://.godot/imported/21_Clothing_Store.png-a85719fdf2f25c4700481d370a75a830.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Menu e UI/botao-tabuleiro-hover.png"
-dest_files=["res://.godot/imported/botao-tabuleiro-hover.png-ff06038621b5231b68ef5af4bb7baaaa.ctex"]
+source_file="res://Assets/Tilesets/Theme_Sorter/21_Clothing_Store.png"
+dest_files=["res://.godot/imported/21_Clothing_Store.png-a85719fdf2f25c4700481d370a75a830.ctex"]
 
 [params]
 

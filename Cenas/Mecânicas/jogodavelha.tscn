@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://b6std2qk63ifm" path="res://Scripts/jogodavelha.gd" id="1_m1uh0"]
 [ext_resource type="Texture2D" uid="uid://do0i18fk00y8x" path="res://Assets/Menu e UI/fundo-editado.png" id="2_m1uh0"]
 [ext_resource type="FontFile" uid="uid://1iqoc3tft3ho" path="res://Assets/Menu e UI/Fontes/Lora/static/Lora-Medium.ttf" id="4_3nqt7"]
+[ext_resource type="Texture2D" uid="uid://bs48g3msmgrtm" path="res://Assets/Menu e UI/botao-tabuleiro-normal-pronto.png" id="5_dfntq"]
 [ext_resource type="Texture2D" uid="uid://dywt87ggwyagw" path="res://Assets/Menu e UI/opcao-de-sair.png" id="7_dfntq"]
 [ext_resource type="PackedScene" uid="uid://vs2r4r5iomyk" path="res://Cenas/Mecânicas/circle.tscn" id="8_g7pjn"]
 [ext_resource type="PackedScene" uid="uid://8t37vbn2mtvi" path="res://Cenas/Mecânicas/grid.tscn" id="9_ghtf7"]
 [ext_resource type="PackedScene" uid="uid://dt80gurwrcgpu" path="res://Cenas/Mecânicas/cross.tscn" id="10_mhsiu"]
-[ext_resource type="Texture2D" uid="uid://cmyox3ndyfg53" path="res://Assets/Menu e UI/caderno-normal.png" id="11_ghtf7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dfntq"]
 font = ExtResource("4_3nqt7")
@@ -29,7 +29,7 @@ position = Vector2(645, 368)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2123283293]
 texture_filter = 1
 position = Vector2(645, 368)
-texture = ExtResource("11_ghtf7")
+texture = ExtResource("5_dfntq")
 
 [node name="grid" parent="." unique_id=1063364986 instance=ExtResource("9_ghtf7")]
 position = Vector2(663, 367)

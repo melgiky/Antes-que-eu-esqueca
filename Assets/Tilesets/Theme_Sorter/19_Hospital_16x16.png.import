@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0x1vpoc18f68"
-path="res://.godot/imported/4150a0698b6dff5f02db8cfcf6802ba0.jpg-e6e65bd9e9b6358bfed7d7ebae1f203b.ctex"
+uid="uid://dqv2sxyclupnw"
+path="res://.godot/imported/19_Hospital_16x16.png-845176036ba60706e30b2e5591cb3093.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://dialogic/personagens_icon/4150a0698b6dff5f02db8cfcf6802ba0.jpg"
-dest_files=["res://.godot/imported/4150a0698b6dff5f02db8cfcf6802ba0.jpg-e6e65bd9e9b6358bfed7d7ebae1f203b.ctex"]
+source_file="res://Assets/Tilesets/Theme_Sorter/19_Hospital_16x16.png"
+dest_files=["res://.godot/imported/19_Hospital_16x16.png-845176036ba60706e30b2e5591cb3093.ctex"]
 
 [params]
 

@@ -2,16 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://cffqplbcv4nbl" path="res://Assets/Menu e UI/table-bg.jpg" id="1_1gr7n"]
 [ext_resource type="Script" uid="uid://bhykr33gnufph" path="res://Scripts/menu_jogos.gd" id="1_gwr2j"]
+[ext_resource type="Texture2D" uid="uid://hgy0assjxxa1" path="res://Assets/Menu e UI/mesa-vazia.png" id="2_pxi6w"]
 [ext_resource type="FontFile" uid="uid://bynvo0b5ununm" path="res://Assets/Menu e UI/Fontes/Fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf" id="3_pxi6w"]
-[ext_resource type="Texture2D" uid="uid://cmyox3ndyfg53" path="res://Assets/Menu e UI/caderno-normal.png" id="4_gwr2j"]
+[ext_resource type="Texture2D" uid="uid://bs48g3msmgrtm" path="res://Assets/Menu e UI/botao-tabuleiro-normal-pronto.png" id="4_grs0w"]
 [ext_resource type="FontFile" uid="uid://cv8h42tfan523" path="res://Assets/Menu e UI/Fontes/Lora/static/Lora-MediumItalic.ttf" id="5_4nujs"]
-[ext_resource type="Texture2D" uid="uid://4hv2t1m0bw7n" path="res://Assets/Menu e UI/caderno-hover.png" id="5_grs0w"]
+[ext_resource type="Texture2D" uid="uid://n6qrtgr4eg4o" path="res://Assets/Menu e UI/botao-hover-caderno-prontp.png" id="5_8tvlu"]
 [ext_resource type="Texture2D" uid="uid://cwfp4rgk1n7c7" path="res://Assets/Menu e UI/tabuleiro-normal.png" id="6_5i8rv"]
 [ext_resource type="Texture2D" uid="uid://tivfcsybogbb" path="res://Assets/Menu e UI/tabuleiro-hover.png" id="7_7j8hw"]
 [ext_resource type="Texture2D" uid="uid://cedc55j82cfmj" path="res://Assets/Menu e UI/peça-preta.png" id="9_7j8hw"]
 [ext_resource type="Texture2D" uid="uid://lsm2cj8lfi7m" path="res://Assets/Menu e UI/peça-branca.png" id="10_1exfd"]
 [ext_resource type="Texture2D" uid="uid://msplp23616" path="res://Assets/Menu e UI/cross.png" id="12_grs0w"]
 [ext_resource type="Texture2D" uid="uid://bt2kodbhr3um6" path="res://Assets/Menu e UI/circle.png" id="13_8tvlu"]
+[ext_resource type="Texture2D" uid="uid://chkylaaa42ms1" path="res://Assets/Menu e UI/grid-new.png" id="13_pxi6w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8evs0"]
 texture = ExtResource("1_1gr7n")
@@ -938,6 +940,9 @@ font_size = 31
 [node name="menu_jogos" type="Node2D" unique_id=2053027263]
 script = ExtResource("1_gwr2j")
 
+[node name="fundo" type="Sprite2D" parent="." unique_id=1837172164]
+texture = ExtResource("2_pxi6w")
+
 [node name="Background" type="TileMapLayer" parent="." unique_id=2039429175]
 visible = false
 texture_filter = 1
@@ -974,9 +979,8 @@ offset_top = -299.0
 offset_right = 103.0
 offset_bottom = 421.0
 scale = Vector2(0.7434406, 0.7434406)
-texture_normal = ExtResource("4_gwr2j")
-texture_pressed = ExtResource("5_grs0w")
-texture_hover = ExtResource("5_grs0w")
+texture_normal = ExtResource("4_grs0w")
+texture_pressed = ExtResource("5_8tvlu")
 
 [node name="damas" type="TextureButton" parent="." unique_id=976647370]
 offset_left = -60.000034
@@ -1127,5 +1131,10 @@ offset_top = -146.96268
 offset_right = -373.7411
 offset_bottom = 244.97345
 rotation = -0.7917993
+
+[node name="grid" type="Sprite2D" parent="." unique_id=1209817639]
+position = Vector2(-286, -34)
+scale = Vector2(0.75404555, 0.75404555)
+texture = ExtResource("13_pxi6w")
 
 [connection signal="pressed" from="jogo_da_velha" to="." method="_on_jogo_da_velha_pressed"]

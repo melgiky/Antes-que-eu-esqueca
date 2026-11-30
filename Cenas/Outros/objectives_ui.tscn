@@ -929,7 +929,6 @@ sources/0 = SubResource("TileSetAtlasSource_t8qfr")
 [sub_resource type="LabelSettings" id="LabelSettings_pk804"]
 font = ExtResource("3_6n7h1")
 font_size = 31
-font_color = Color(0.8190069, 0.40229297, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_epeqd"]
 font = ExtResource("4_y5031")

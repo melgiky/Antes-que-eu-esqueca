@@ -24,17 +24,33 @@ var objetivos = {
 		},
 				{
 			"id": "ir_jardim",
-			"texto":"FIM DO PLAYTEST.",
+			"texto":"Vá para o jardim",
 			"completo": false
 		}
 	],
 
 	"fase_2": [
 		{
-			"id": "pegar_foto",
-			"texto": "Encontre a fotografia",
+			"id": "compras1",
+			"texto": "Pegue pão",
 			"completo": false
-		}
+		},
+		{
+			"id": "compras2",
+			"texto": "Pegue ração",
+			"completo": false
+		},
+		{
+			"id": "compras3",
+			"texto": "Pegue maçãs",
+			"completo": false
+		},
+		{
+			"id": "compras4",
+			"texto": "Pegue café",
+			"completo": false
+		},
+		
 	]
 }
 

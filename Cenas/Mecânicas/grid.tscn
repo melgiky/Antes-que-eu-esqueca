@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://8t37vbn2mtvi"]
 
-[ext_resource type="Texture2D" uid="uid://uo0ojkr2a2ar" path="res://Assets/Menu e UI/grid.png" id="1_ebq2e"]
+[ext_resource type="Texture2D" uid="uid://chkylaaa42ms1" path="res://Assets/Menu e UI/grid-new.png" id="1_wo6i0"]
 
 [node name="grid" type="Node2D" unique_id=1063364986]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1321674973]
-texture = ExtResource("1_ebq2e")
+texture_filter = 1
+texture = ExtResource("1_wo6i0")
