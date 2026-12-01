@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://d2brq6td668g4" path="res://Assets/Menu e UI/UI assets pack 2/UI books & more.png" id="2_4wkux"]
 [ext_resource type="FontFile" uid="uid://dytybk76cilrn" path="res://Assets/Menu e UI/Fontes/Fraunces/static/Fraunces_72pt-Black.ttf" id="3_6n7h1"]
 [ext_resource type="FontFile" uid="uid://bdvh8iq02m6vs" path="res://Assets/Menu e UI/Fontes/Lora/static/Lora-Regular.ttf" id="4_y5031"]
-[ext_resource type="FontFile" uid="uid://d3entq8dxkym1" path="res://Assets/Menu e UI/Fontes/Fraunces/static/Fraunces_72pt_SuperSoft-SemiBoldItalic.ttf" id="5_d2r8k"]
-[ext_resource type="FontFile" uid="uid://briehmw3nl12x" path="res://Assets/Menu e UI/Fontes/Fraunces/static/Fraunces_72pt_Soft-Bold.ttf" id="6_rtcxi"]
+[ext_resource type="Texture2D" uid="uid://dywt87ggwyagw" path="res://Assets/Menu e UI/opcao-de-sair.png" id="5_6n7h1"]
+[ext_resource type="Texture2D" uid="uid://j5mo11si4svl" path="res://Assets/Menu e UI/antes que eu (7).png" id="6_6n7h1"]
+[ext_resource type="Texture2D" uid="uid://yt815q14y6wo" path="res://Assets/Menu e UI/antes que eu (5).png" id="7_6n7h1"]
+[ext_resource type="Texture2D" uid="uid://cywakj02mj4s7" path="res://Assets/Menu e UI/antes que eu (6).png" id="8_y5031"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t8qfr"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cmu60"]
 texture = ExtResource("2_4wkux")
 34:0/0 = 0
 35:0/0 = 0
@@ -924,7 +926,7 @@ texture = ExtResource("2_4wkux")
 24:28/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_s20dg"]
-sources/0 = SubResource("TileSetAtlasSource_t8qfr")
+sources/0 = SubResource("TileSetAtlasSource_cmu60")
 
 [sub_resource type="LabelSettings" id="LabelSettings_pk804"]
 font = ExtResource("3_6n7h1")
@@ -966,23 +968,51 @@ layout_mode = 2
 text = "eu sou um objetivo"
 label_settings = SubResource("LabelSettings_epeqd")
 
-[node name="fechar_objetivo" type="Button" parent="." unique_id=1420773180]
-offset_left = 176.0
-offset_top = 8.0
-offset_right = 200.0
-offset_bottom = 32.0
-theme_override_fonts/font = ExtResource("5_d2r8k")
-theme_override_font_sizes/font_size = 12
-text = "X"
+[node name="detalhe" type="ColorRect" parent="." unique_id=668940069]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 19.0
+offset_bottom = 104.0
 
-[node name="abrir_objetivo" type="Button" parent="." unique_id=1349546415]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 32.0
-offset_bottom = 32.0
-theme_override_fonts/font = ExtResource("6_rtcxi")
-theme_override_font_sizes/font_size = 12
-text = "V"
+[node name="fechar_objetivo" type="TextureButton" parent="." unique_id=1517659799]
+offset_left = 171.0
+offset_top = 19.0
+offset_right = 683.0
+offset_bottom = 531.0
+scale = Vector2(0.036018148, 0.036018148)
+texture_normal = ExtResource("5_6n7h1")
+
+[node name="abrir_objetivo" type="TextureButton" parent="." unique_id=73218590]
+offset_left = 17.0
+offset_top = 15.0
+offset_right = 1017.0
+offset_bottom = 1015.0
+scale = Vector2(0.036892433, 0.036892433)
+texture_normal = ExtResource("6_6n7h1")
+
+[node name="local_botoes_secundario" type="Node2D" parent="." unique_id=95693956]
+
+[node name="abrir_fotos" type="TextureButton" parent="local_botoes_secundario" unique_id=1600546366]
+offset_left = 199.0
+offset_top = 13.0
+offset_right = 1199.0
+offset_bottom = 1013.0
+scale = Vector2(0.04342089, 0.042560443)
+texture_normal = ExtResource("7_6n7h1")
+metadata/_edit_use_anchors_ = true
+
+[node name="abrir_lista" type="TextureButton" parent="local_botoes_secundario" unique_id=1559574961]
+offset_left = 199.0
+offset_top = 14.0
+offset_right = 1199.0
+offset_bottom = 1014.0
+scale = Vector2(0.040288012, 0.040288012)
+texture_normal = ExtResource("8_y5031")
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1443333763]
 
 [connection signal="pressed" from="fechar_objetivo" to="." method="_on_fechar_objetivo_pressed"]
 [connection signal="pressed" from="abrir_objetivo" to="." method="_on_abrir_objetivo_pressed"]
+[connection signal="pressed" from="local_botoes_secundario/abrir_fotos" to="." method="_on_abrir_fotos_pressed"]
+[connection signal="pressed" from="local_botoes_secundario/abrir_lista" to="." method="_on_abrir_lista_pressed"]

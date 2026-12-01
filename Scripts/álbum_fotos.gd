@@ -1,8 +1,9 @@
 extends Node2D
-@onready var moldura_1: Sprite2D = $moldura1
-@onready var moldura_2: Sprite2D = $moldura2
-@onready var moldura_3: Sprite2D = $moldura3
-@onready var moldura_4: Sprite2D = $moldura4
+@onready var foto_1: TextureButton = $foto1
+
+@onready var foto_2: TextureButton = $foto2
+@onready var foto_3: TextureButton = $foto3
+@onready var foto_4: TextureButton = $foto4
 
 
 # Called when the node enters the scene tree for the first time.

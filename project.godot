@@ -29,10 +29,15 @@ AudioManager="*uid://c0k14yqx22ugw"
 [dialogic]
 
 directories/dch_directory={
-"antonio": "res://dialogic/antonio.dch"
+"antonio": "res://dialogic/antonio.dch",
+"luiz": "res://dialogic/luiz.dch"
 }
 directories/dtl_directory={
 "descer_escada": "res://dialogic/descer_escada.dtl",
+"jardim_entrar": "res://dialogic/jardim_entrar.dtl",
+"jogo_dama_ganho": "res://dialogic/jogo_dama_ganho.dtl",
+"jogo_velha_ganho": "res://dialogic/jogo_velha_ganho.dtl",
+"mercado_entrar": "res://dialogic/mercado_entrar.dtl",
 "segundoandar": "res://dialogic/segundoandar.dtl"
 }
 layout/style_directory={

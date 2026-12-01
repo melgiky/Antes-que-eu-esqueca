@@ -31,26 +31,10 @@ var objetivos = {
 
 	"fase_2": [
 		{
-			"id": "compras1",
-			"texto": "Pegue pão",
+			"id": "compras",
+			"texto": "Faça as compras",
 			"completo": false
-		},
-		{
-			"id": "compras2",
-			"texto": "Pegue ração",
-			"completo": false
-		},
-		{
-			"id": "compras3",
-			"texto": "Pegue maçãs",
-			"completo": false
-		},
-		{
-			"id": "compras4",
-			"texto": "Pegue café",
-			"completo": false
-		},
-		
+		}
 	]
 }
 
@@ -78,9 +62,10 @@ func completar_objetivo(id: String):
 	objetivo_atualizado.emit()
 
 func objetivo_completo(id: String) -> bool:
-	for objetivo in objetivos[fase_atual]:
-		if objetivo["id"] == id:
-			return objetivo["completo"]
+	for fase in objetivos:
+		for objetivo in objetivos[fase]:
+			if objetivo["id"] == id:
+				return objetivo["completo"]
 
 	return false
 
