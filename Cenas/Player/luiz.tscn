@@ -212,7 +212,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jd3n0"]
 size = Vector2(10, 9)
 
-[node name="luiz" type="CharacterBody2D" unique_id=863746214]
+[node name="luiz" type="CharacterBody2D" unique_id=863746214 groups=["player"]]
+light_mask = 3
+visibility_layer = 3
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_jbn13")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1654609840]

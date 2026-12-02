@@ -30,7 +30,7 @@ script/source = "extends Node2D
 @onready var spawn_escadas: Marker2D = $SpawnEscada
 
 var estado_cena: Dictionary = {}
-
+var descendo_escada := false
 
 func _ready() -> void:
 	# Recupera o estado salvo deste ambiente
@@ -80,35 +80,42 @@ func salvar_estado() -> void:
 	)
 
 
-func _on_area_2d_body_shape_entered(
-	body_rid: RID,
-	body: Node2D,
-	body_shape_index: int,
-	local_shape_index: int
-) -> void:
+
+
+
+func _on_area_2d_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
+
 	if not body.is_in_group(\"player\"):
 		return
 
-	# Verifica se o objetivo de escovar os dentes foi cumprido
+	if descendo_escada:
+		return
+
+	# Impede a descida antes de escovar os dentes
 	if not GameManager.objetivo_completo(\"escovar_dentes\"):
 		player.can_move = false
 		Dialogic.start(\"descer_escada\")
 		return
 
+	descendo_escada = true
 	player.can_move = false
 
-	# Salva antes de trocar de ambiente
+	# Salva o estado da cena
 	salvar_estado()
+
+	# Define o ponto de chegada
 	GameManager.proximo_spawn = \"SpawnEscadas\"
 
+	# Avisa que deve concluir o objetivo ao chegar
+	GameManager.concluir_descer_escada_ao_entrar = true
+
+	# Faz a transição
 	Transitions.transition()
 	await Transitions.on_transition_finished
 
-	GameManager.completar_objetivo(\"descer_escada\")
-
 	get_tree().change_scene_to_file(
 		\"res://Cenas/Levels/primeiroandar.tscn\"
-	)
+	)pass # Replace with function body.
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l0ugd"]
@@ -12049,7 +12056,7 @@ sources/5 = SubResource("TileSetAtlasSource_q51lm")
 sources/6 = SubResource("TileSetAtlasSource_pm1kf")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iak55"]
-size = Vector2(32, 17)
+size = Vector2(32, 20)
 
 [sub_resource type="Gradient" id="Gradient_i0rxa"]
 
@@ -12145,7 +12152,7 @@ y_sort_enabled = true
 position = Vector2(58, 426.96875)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=884942425]
-position = Vector2(38, -18.46875)
+position = Vector2(38, -19.96875)
 shape = SubResource("RectangleShape2D_iak55")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1671577323]

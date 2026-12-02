@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://cs73h3gm5kt1q" path="res://Assets/Tilesets/Theme_Sorter/1_Generic_16x16.png" id="6_33pkx"]
 [ext_resource type="PackedScene" uid="uid://cph7mr5vpmb6c" path="res://Cenas/Outros/objectives_ui.tscn" id="7_2tr44"]
 [ext_resource type="PackedScene" uid="uid://3usgjh0nibf2" path="res://Cenas/Outros/pause_menu.tscn" id="9_7dk4o"]
+[ext_resource type="PackedScene" uid="uid://qxc6y5vnc1g5" path="res://Cenas/Interações/INTERACTION_AREA/interaction_area.tscn" id="10_kvxm6"]
+[ext_resource type="Script" uid="uid://cjllltt06gelo" path="res://Scripts/prateleira_1.gd" id="10_m4kfx"]
+[ext_resource type="FontFile" uid="uid://dkp7fslkb71gj" path="res://Assets/Menu e UI/Fontes/Papernotes.otf" id="12_ae7sk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33pkx"]
 texture = ExtResource("1_vsp4a")
@@ -4079,6 +4082,15 @@ texture = ExtResource("2_sqibl")
 [sub_resource type="TileSet" id="TileSet_a7wnu"]
 sources/0 = SubResource("TileSetAtlasSource_7dk4o")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_s20dg"]
+radius = 25.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_m4kfx"]
+font = ExtResource("12_ae7sk")
+font_size = 25
+outline_size = 9
+outline_color = Color(0.22745098, 0.22745098, 0.3137255, 1)
+
 [node name="mercado_farmacia" type="Node2D" unique_id=1139128123]
 script = ExtResource("1_7p6t8")
 
@@ -4158,3 +4170,30 @@ tile_set = SubResource("TileSet_a7wnu")
 texture_filter = 1
 tile_map_data = PackedByteArray("AAD9//n/AAAHADwAAAD+//n/AAAGAEAAAAAAAPn/AAAGADwAAAABAPn/AAAEADwAAAD+//j/AAAGAD8AAAABAPX/AAAPACoAAAABAPb/AAAPACsAAAAAAPX/AAAOACoAAAAAAPb/AAAOACsAAAAFAPb/AAAJACgAAAAFAPf/AAAJACkAAAACAPb/AAAJACoAAAACAPf/AAAJACsAAAADAPb/AAAHADEAAAADAPf/AAAHADIAAAAEAPb/AAAIADEAAAAEAPf/AAAIADIAAAAAAPf/AAAMADUAAAABAPf/AAANADUAAAD1//7/AAALABAAAAD1/wAAAAAMABIAAAAFAP//AAACABEAAAAFAP7/AAACABAAAAAFAAAAAAACABIAAAD1////AAAMABYAAAAFAPz/AAADABUAAAAFAPv/AAADABMAAAAFAP3/AAADABIAAAD2//b/AAAIABsAAAD1//b/AAAIAB0AAAD5//X/AAAPACoAAAD5//b/AAAPACsAAAAAAPH/AAAAACcAAAAAAPL/AAAAACgAAAABAPH/AAAEACcAAAABAPL/AAAEACgAAAACAPL/AAADACgAAAACAPH/AAADACcAAAD6//n/AAAJABQAAAD5//n/AAAIABQAAAD5//z/AAAIABQAAAD6//z/AAAJABQAAAA=")
 tile_set = SubResource("TileSet_a7wnu")
+
+[node name="prateleira1" type="Node2D" parent="." unique_id=89376520]
+position = Vector2(-161, 7)
+script = ExtResource("10_m4kfx")
+
+[node name="InteractionArea" parent="prateleira1" unique_id=1968524516 instance=ExtResource("10_kvxm6")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="prateleira1/InteractionArea" unique_id=173955844]
+shape = SubResource("CircleShape2D_s20dg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1491484279]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=626735384]
+visible = false
+z_index = 6
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -130.0
+offset_top = 15.0
+offset_right = -17.0
+offset_bottom = 39.0
+grow_horizontal = 0
+text = "Você coletou"
+label_settings = SubResource("LabelSettings_m4kfx")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=953528987]

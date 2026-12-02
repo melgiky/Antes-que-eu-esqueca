@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://d2brq6td668g4" path="res://Assets/Menu e UI/UI assets pack 2/UI books & more.png" id="1_vwmw2"]
 [ext_resource type="FontFile" uid="uid://dkp7fslkb71gj" path="res://Assets/Menu e UI/Fontes/Papernotes.otf" id="2_rrmx4"]
 [ext_resource type="FontFile" uid="uid://b1rmmejabkbd5" path="res://Assets/Menu e UI/Fontes/Papernotes-menu.otf" id="3_l0r17"]
+[ext_resource type="FontFile" uid="uid://p3aapgs3xuhc" path="res://Assets/Menu e UI/Fontes/Pix32.ttf" id="4_6kdcq"]
 [ext_resource type="Texture2D" uid="uid://d1t2s1nbbs1ey" path="res://Assets/Menu e UI/check.webp" id="4_rrmx4"]
-[ext_resource type="Texture2D" uid="uid://dywt87ggwyagw" path="res://Assets/Menu e UI/opcao-de-sair.png" id="6_buavh"]
+[ext_resource type="Texture2D" uid="uid://daoe7ccyrhdfy" path="res://Assets/Menu e UI/sprites2.png" id="7_6kdcq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8kbr8"]
 texture = ExtResource("1_vwmw2")
@@ -929,12 +930,12 @@ sources/0 = SubResource("TileSetAtlasSource_8kbr8")
 [sub_resource type="LabelSettings" id="LabelSettings_s20dg"]
 font = ExtResource("2_rrmx4")
 font_size = 46
-font_color = Color(0, 0, 0, 1)
+font_color = Color(0.1882353, 0.21960784, 0.2627451, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_jd3n0"]
-font = ExtResource("3_l0r17")
+[sub_resource type="LabelSettings" id="LabelSettings_d2r8k"]
+font = ExtResource("4_6kdcq")
 font_size = 31
-font_color = Color(0, 0, 0, 1)
+font_color = Color(0.1882353, 0.21960784, 0.2627451, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3eiwf"]
 font = ExtResource("3_l0r17")
@@ -944,6 +945,14 @@ font_color = Color(1, 0, 0, 1)
 script = ExtResource("1_l0r17")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=317967187]
+modulate = Color(0.5463802, 0.5330366, 0.8308557, 1)
+texture_filter = 1
+position = Vector2(464, 112)
+scale = Vector2(6, 6)
+tile_map_data = PackedByteArray("AAAAAAAAAAAgAAUAAAAAAAEAAAAgAAYAAAAAAAIAAAAgAAYAAAABAAAAAAAhAAUAAAABAAEAAAAhAAYAAAABAAIAAAAhAAcAAAAAAAQAAAAgAAgAAAADAAAAAAAiAAUAAAADAAQAAAAiAAgAAAACAAQAAAAhAAgAAAABAAQAAAAhAAgAAAAAAAMAAAAgAAYAAAABAAMAAAAhAAcAAAACAAMAAAAhAAcAAAACAAIAAAAhAAcAAAACAAEAAAAhAAYAAAADAAMAAAAiAAcAAAADAAIAAAAiAAcAAAADAAEAAAAiAAcAAAACAAAAAAAhAAUAAAA=")
+tile_set = SubResource("TileSet_6jecq")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1951263548]
 texture_filter = 1
 position = Vector2(464, 112)
 scale = Vector2(6, 6)
@@ -970,11 +979,11 @@ horizontal_alignment = 1
 [node name="lista" type="Label" parent="VBoxContainer" unique_id=117212418]
 layout_mode = 2
 text = "☐ 1 litro de leite
-☐ 1 pão de forma
-☐  1 caixa de ovos
-☐  2 tomates
-☐  1 pacote de café"
-label_settings = SubResource("LabelSettings_jd3n0")
+☐ 4 pães
+☐ 1 caixa de ovos
+☐ 1 cacho de banana
+☐ 1 pacote de café"
+label_settings = SubResource("LabelSettings_d2r8k")
 
 [node name="obs" type="Label" parent="VBoxContainer" unique_id=1050598818]
 layout_mode = 2
@@ -983,41 +992,38 @@ depois de ir ao mercado!"
 label_settings = SubResource("LabelSettings_3eiwf")
 
 [node name="check-leite" type="Sprite2D" parent="." unique_id=2075731400]
-visible = false
-position = Vector2(542.00006, 268)
+position = Vector2(531.00006, 243)
 scale = Vector2(0.015942354, 0.015942354)
 texture = ExtResource("4_rrmx4")
 
 [node name="check-pao" type="Sprite2D" parent="." unique_id=213482603]
-visible = false
-position = Vector2(542.00006, 313.00003)
+position = Vector2(532, 287)
 scale = Vector2(0.015942354, 0.015942354)
 texture = ExtResource("4_rrmx4")
 
 [node name="check-ovo" type="Sprite2D" parent="." unique_id=1878290906]
-visible = false
-position = Vector2(542.00006, 359.00003)
+position = Vector2(532.00006, 332)
 scale = Vector2(0.015942354, 0.015942354)
 texture = ExtResource("4_rrmx4")
 
 [node name="check-tomate" type="Sprite2D" parent="." unique_id=1940694564]
-visible = false
-position = Vector2(542.00006, 404)
+position = Vector2(532.00006, 377)
 scale = Vector2(0.015942354, 0.015942354)
 texture = ExtResource("4_rrmx4")
 
 [node name="check-cafe" type="Sprite2D" parent="." unique_id=466837406]
-visible = false
-position = Vector2(541.00006, 448.00003)
+position = Vector2(532.00006, 422)
 scale = Vector2(0.015942354, 0.015942354)
 texture = ExtResource("4_rrmx4")
 
 [node name="fechar" type="TextureButton" parent="." unique_id=1856314996]
-offset_left = 805.0
-offset_top = 132.0
-offset_right = 1317.0
-offset_bottom = 644.0
-scale = Vector2(0.05693336, 0.05693336)
-texture_normal = ExtResource("6_buavh")
+offset_left = 810.0
+offset_top = 133.0
+offset_right = 850.0
+offset_bottom = 173.0
+scale = Vector2(0.49042168, 0.49042168)
+texture_normal = ExtResource("7_6kdcq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=84799058]
 
 [connection signal="pressed" from="fechar" to="." method="_on_fechar_pressed"]

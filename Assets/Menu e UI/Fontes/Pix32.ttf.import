@@ -1,0 +1,41 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://p3aapgs3xuhc"
+path="res://.godot/imported/Pix32.ttf-bc2008c52c84e7c82640039f9ec2c506.fontdata"
+
+[deps]
+
+source_file="res://Assets/Menu e UI/Fontes/Pix32.ttf"
+dest_files=["res://.godot/imported/Pix32.ttf-bc2008c52c84e7c82640039f9ec2c506.fontdata"]
+
+[params]
+
+Rendering=null
+antialiasing=1
+generate_mipmaps=false
+disable_embedded_bitmaps=true
+multichannel_signed_distance_field=false
+msdf_pixel_range=8
+msdf_size=48
+allow_system_fallback=true
+force_autohinter=false
+modulate_color_glyphs=false
+hinting=3
+subpixel_positioning=4
+keep_rounding_remainders=true
+oversampling=5.0
+Fallbacks=null
+fallbacks=[]
+Compress=null
+compress=true
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "Nova Configuração",
+"size": Vector2i(16, 0)
+}]
+language_support={}
+script_support={}
+opentype_features={}

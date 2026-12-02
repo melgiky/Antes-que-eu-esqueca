@@ -5,6 +5,22 @@ var indice_objetivo := 0
 
 signal objetivo_atualizado
 
+signal lista_compras_atualizada
+
+signal produto_coletado(produto: String)
+
+signal objetivo_concluido(objetivo: Dictionary)
+
+var concluir_descer_escada_ao_entrar := false
+
+var compras = {
+	"leite": false,
+	"pao": false,
+	"ovo": false,
+	"tomate": false,
+	"cafe": false
+}
+
 var objetivos = {
 	"fase_1": [
 		{
@@ -42,24 +58,21 @@ var objetivos = {
 func completar_objetivo(id: String):
 	var objetivos_atuais = objetivos[fase_atual]
 
-	# Verifica se ainda existem objetivos
 	if indice_objetivo >= objetivos_atuais.size():
 		return
 
 	var objetivo_atual = objetivos_atuais[indice_objetivo]
 
-	# Só permite completar o objetivo atual
 	if objetivo_atual["id"] != id:
 		return
 
-	# Completa o objetivo
+	if objetivo_atual["completo"]:
+		return
+
 	objetivo_atual["completo"] = true
 
-	# Vai para o próximo objetivo
-	indice_objetivo += 1
-
-	# Avisa a UI
-	objetivo_atualizado.emit()
+	# A interface recebe o objetivo que acabou de ser concluído
+	objetivo_concluido.emit(objetivo_atual)
 
 func objetivo_completo(id: String) -> bool:
 	for fase in objetivos:
@@ -93,3 +106,59 @@ func salvar_estado_cena(caminho: String, estado: Dictionary) -> void:
 
 func obter_estado_cena(caminho: String) -> Dictionary:
 	return estados_cenas.get(caminho, {}).duplicate(true)
+	
+func coletar_produto(produto: String) -> bool:
+	# Só permite coletar durante a fase das compras
+	if fase_atual != "fase_2":
+		return false
+
+	# Verifica se o produto existe
+	if not compras.has(produto):
+		return false
+
+	# Não permite coletar duas vezes
+	if compras[produto]:
+		return false
+
+	compras[produto] = true
+	
+	produto_coletado.emit(produto)
+
+	# Avisa a lista para atualizar as checkboxes
+	lista_compras_atualizada.emit()
+
+	# Verifica se todos os produtos foram coletados
+	if todas_compras_concluidas():
+		completar_objetivo("compras")
+
+	return true
+
+
+func todas_compras_concluidas() -> bool:
+	for produto in compras:
+		if not compras[produto]:
+			return false
+
+	return true
+	
+func mudar_fase(nova_fase: String) -> void:
+	if not objetivos.has(nova_fase):
+		return
+
+	fase_atual = nova_fase
+	indice_objetivo = 0
+
+	objetivo_atualizado.emit()
+
+func avancar_objetivo() -> void:
+	var objetivos_atuais = objetivos[fase_atual]
+
+	if indice_objetivo >= objetivos_atuais.size():
+		return
+
+	if not objetivos_atuais[indice_objetivo]["completo"]:
+		return
+
+	indice_objetivo += 1
+
+	objetivo_atualizado.emit()

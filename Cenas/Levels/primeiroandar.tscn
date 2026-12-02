@@ -23,7 +23,13 @@ script/source = "extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Ysort/Player.can_move = true
+	if GameManager.concluir_descer_escada_ao_entrar:
+		call_deferred(\"registrar_descida\")
 
+
+func registrar_descida() -> void:
+	GameManager.concluir_descer_escada_ao_entrar = false
+	GameManager.completar_objetivo(\"descer_escada\")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -428,9 +428,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -856.0
+offset_left = -956.0
 offset_top = -364.0
-offset_right = -534.9998
+offset_right = -634.9998
 offset_bottom = 364.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -448,13 +448,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -136.0
-offset_top = -179.5
+offset_top = -196.0
 offset_right = 136.0
-offset_bottom = 13.0
+offset_bottom = -3.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1, 0.977934)
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 alignment = 1
 
 [node name="continuar" type="Button" parent="Panel/VBoxContainer" unique_id=1896359328]
@@ -462,6 +462,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_xdc7u")
 theme_override_font_sizes/font_size = 23
 text = " Continuar"
+flat = true
 alignment = 0
 
 [node name="salvar" type="Button" parent="Panel/VBoxContainer" unique_id=65937417]
@@ -470,6 +471,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_xdc7u")
 theme_override_font_sizes/font_size = 23
 text = " Salvar Jogo"
+flat = true
 alignment = 0
 
 [node name="opcoes" type="Button" parent="Panel/VBoxContainer" unique_id=1803699384]
@@ -477,6 +479,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_xdc7u")
 theme_override_font_sizes/font_size = 23
 text = " Opções"
+flat = true
 alignment = 0
 
 [node name="sair" type="Button" parent="Panel/VBoxContainer" unique_id=1427374767]
@@ -484,6 +487,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_xdc7u")
 theme_override_font_sizes/font_size = 23
 text = " Sair"
+flat = true
 alignment = 0
 
 [node name="animacoes_pausa" type="AnimationPlayer" parent="." unique_id=1327196857]

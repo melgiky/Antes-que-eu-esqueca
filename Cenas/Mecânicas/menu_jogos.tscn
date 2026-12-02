@@ -981,12 +981,13 @@ offset_bottom = 421.0
 scale = Vector2(0.7434406, 0.7434406)
 texture_normal = ExtResource("4_grs0w")
 texture_pressed = ExtResource("5_8tvlu")
+texture_hover = ExtResource("5_8tvlu")
 
 [node name="damas" type="TextureButton" parent="." unique_id=976647370]
-offset_left = -60.000034
-offset_top = -342.0
-offset_right = 579.99994
-offset_bottom = 378.0
+offset_left = -28.999996
+offset_top = -343.0
+offset_right = 611.0
+offset_bottom = 377.0
 scale = Vector2(0.8973157, 0.8973157)
 texture_normal = ExtResource("6_5i8rv")
 texture_pressed = ExtResource("7_7j8hw")
@@ -1009,7 +1010,7 @@ text = "Selecione um jogo e clique para jogar!"
 label_settings = SubResource("LabelSettings_vcdrd")
 
 [node name="peças" type="Node2D" parent="." unique_id=1037790216]
-position = Vector2(-43.00003, -22)
+position = Vector2(-11.999996, -23)
 
 [node name="PeçaPreta" type="Sprite2D" parent="peças" unique_id=9173408]
 position = Vector2(125, -202)
