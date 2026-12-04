@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7alj7cdc704t"]
 
 [ext_resource type="Texture2D" uid="uid://cgrb6enjdyytu" path="res://Assets/Menu e UI/newui.png" id="1_gutmr"]
+[ext_resource type="Script" uid="uid://d32r58aj04c7t" path="res://Scripts/popup_tutorial.gd" id="1_qnbgm"]
 [ext_resource type="FontFile" uid="uid://p3aapgs3xuhc" path="res://Assets/Menu e UI/Fontes/Pix32.ttf" id="2_nbdcy"]
 [ext_resource type="Texture2D" uid="uid://ddj81a6vbbeh3" path="res://Assets/Menu e UI/anim-check.png" id="3_hbgft"]
 
@@ -12,25 +13,21 @@ shadow_size = 0
 
 [sub_resource type="Theme" id="Theme_s20dg"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=60487491]
+[node name="popup_tutorial" type="CanvasLayer" unique_id=60487491]
+script = ExtResource("1_qnbgm")
 
 [node name="Control" type="Control" parent="." unique_id=1577146406]
 layout_mode = 3
-anchor_left = 0.5
-anchor_top = 0.34100002
-anchor_right = 0.5
-anchor_bottom = 0.642
-offset_left = -20.0
-offset_top = 94.47998
-offset_right = 20.0
-offset_bottom = -82.24002
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(20, 20)
+metadata/_edit_use_anchors_ = true
 
 [node name="bg3" type="Sprite2D" parent="Control" unique_id=155144303]
 texture_filter = 1
-position = Vector2(20, 16.000002)
+position = Vector2(0.30130184, 33.100433)
 scale = Vector2(0.561, 0.561)
 texture = ExtResource("1_gutmr")
 vframes = 2
@@ -38,28 +35,29 @@ frame = 1
 
 [node name="bg2" type="Sprite2D" parent="Control" unique_id=2013011607]
 texture_filter = 1
-position = Vector2(19.999985, -47)
+position = Vector2(0.3012848, -29.899567)
 scale = Vector2(0.5610043, 0.5610043)
 texture = ExtResource("1_gutmr")
 vframes = 2
 
 [node name="Label" type="Label" parent="Control" unique_id=161768223]
 layout_mode = 0
-offset_left = -124.0
-offset_top = -71.0
-offset_right = 169.0
-offset_bottom = -8.0
+offset_left = -143.6987
+offset_top = -53.899567
+offset_right = 149.3013
+offset_bottom = 9.100433
 text = "Aperte [TAB] para abrir a lista ou
 pressione no ícone de carrinho no 
 menu ao canto superior direito."
 label_settings = SubResource("LabelSettings_gutmr")
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="." unique_id=382993253]
-offset_left = 564.0
-offset_top = 355.0
-offset_right = 716.0
-offset_bottom = 388.0
+[node name="Button" type="Button" parent="Control" unique_id=382993253]
+layout_mode = 0
+offset_left = -83.6987
+offset_top = 26.620453
+offset_right = 68.3013
+offset_bottom = 59.620453
 theme = SubResource("Theme_s20dg")
 theme_override_colors/font_color = Color(0.13725491, 0.12156863, 0.2784314, 1)
 theme_override_fonts/font = ExtResource("2_nbdcy")
@@ -67,10 +65,15 @@ theme_override_font_sizes/font_size = 17
 text = "   Ok, entendido!"
 flat = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1401382618]
-position = Vector2(581, 369)
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1401382618]
+position = Vector2(-65.698715, 42.620453)
 scale = Vector2(0.6352039, 0.6352039)
 texture = ExtResource("3_hbgft")
 hframes = 3
 vframes = 4
 frame = 11
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1845330470]
+position = Vector2(638, 338)
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

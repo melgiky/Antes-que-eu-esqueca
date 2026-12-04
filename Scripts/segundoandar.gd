@@ -1,9 +1,9 @@
-
 extends Node2D
 
 @onready var player: CharacterBody2D = $Ysort/Player
 @onready var spawn_cama: Marker2D = $SpawnCama
 @onready var spawn_escadas: Marker2D = $SpawnEscada
+
 
 var estado_cena: Dictionary = {}
 var descendo_escada := false

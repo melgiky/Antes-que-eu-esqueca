@@ -13,6 +13,8 @@ signal objetivo_concluido(objetivo: Dictionary)
 
 var concluir_descer_escada_ao_entrar := false
 
+var fotos_coletadas: Array[String] = []
+
 var compras = {
 	"leite": false,
 	"pao": false,
@@ -51,8 +53,16 @@ var objetivos = {
 			"texto": "Faça as compras",
 			"completo": false
 		}
+	],
+		"fase_3": [
+		{
+			"id": "fotos",
+			"texto": "Colete as fotos",
+			"completo": false
+		}
 	]
 }
+
 
 
 func completar_objetivo(id: String):
@@ -162,3 +172,18 @@ func avancar_objetivo() -> void:
 	indice_objetivo += 1
 
 	objetivo_atualizado.emit()
+	
+func coletar_foto(id_foto: String) -> bool:
+	# Evita coletar a mesma fotografia duas vezes
+	if fotos_coletadas.has(id_foto):
+		return false
+
+	# Registra a fotografia
+	fotos_coletadas.append(id_foto)
+
+	# Avisa que uma nova fotografia foi encontrada
+	foto_coletada.emit(id_foto)
+
+	return true
+
+signal foto_coletada(id_foto: String)

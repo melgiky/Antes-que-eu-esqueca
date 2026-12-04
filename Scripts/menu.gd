@@ -24,7 +24,7 @@ func _process(delta):
 func _on_iniciar_pressed() -> void:
 	Transitions.transition()
 	await Transitions.on_transition_finished
-	get_tree().change_scene_to_file("res://Cenas/Levels/segundoandar.tscn")
+	get_tree().change_scene_to_file("res://Cenas/Levels/segundo_andar_teste.tscn")
 
 
 func _on_opcoes_pressed() -> void:

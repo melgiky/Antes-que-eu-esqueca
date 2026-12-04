@@ -4,6 +4,7 @@ extends Node
 @onready var clips: Node = $Clips
 
 var active_music_streams: Dictionary = {}
+var sons_pausados: Array[AudioStreamPlayer] = []
 
 
 func play(audio_name: String, from_position: float = 0.0) -> void:
@@ -48,3 +49,21 @@ func stop_audio(audio_name: String) -> void:
 
 	if audio != null and audio is AudioStreamPlayer:
 		audio.stop()
+
+
+
+func pausar_todos() -> void:
+	sons_pausados.clear()
+
+	for audio in clips.find_children("*", "AudioStreamPlayer", true, false):
+		if audio.playing and not audio.stream_paused:
+			audio.stream_paused = true
+			sons_pausados.append(audio)
+
+
+func retomar_todos() -> void:
+	for audio in sons_pausados:
+		if is_instance_valid(audio):
+			audio.stream_paused = false
+
+	sons_pausados.clear()

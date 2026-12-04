@@ -138,15 +138,13 @@ scale = Vector2(0.80422264, 0.80422264)
 texture_normal = ExtResource("7_rtcxi")
 
 [node name="abrir_fotos" type="TextureButton" parent="." unique_id=1600546366]
-z_index = 10
+z_index = 15
 texture_filter = 1
 anchors_preset = -1
-anchor_right = -0.75
-anchor_bottom = -1.3333334
-offset_left = 22.000002
-offset_top = 20.0
-offset_right = 1022.0
-offset_bottom = 1020.0
+offset_left = 24.000004
+offset_top = 19.000002
+offset_right = 64.0
+offset_bottom = 59.0
 scale = Vector2(0.6709938, 0.6576972)
 texture_normal = ExtResource("8_rtcxi")
 metadata/_edit_use_anchors_ = true

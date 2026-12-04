@@ -33,22 +33,28 @@ directories/dch_directory={
 "luiz": "res://dialogic/luiz.dch"
 }
 directories/dtl_directory={
+"cutscene_jardim": "res://dialogic/cutscene_jardim.dtl",
 "descer_escada": "res://dialogic/descer_escada.dtl",
 "jardim_entrar": "res://dialogic/jardim_entrar.dtl",
 "jogo_dama_ganho": "res://dialogic/jogo_dama_ganho.dtl",
 "jogo_velha_ganho": "res://dialogic/jogo_velha_ganho.dtl",
 "mercado_entrar": "res://dialogic/mercado_entrar.dtl",
-"segundoandar": "res://dialogic/segundoandar.dtl"
+"quarto_luiz": "res://dialogic/quarto_luiz.dtl",
+"quarto_luiz_sair": "res://dialogic/quarto_luiz_sair.dtl",
+"saida_mercado": "res://dialogic/saida_mercado.dtl",
+"segundoandar": "res://dialogic/segundoandar.dtl",
+"teste": "res://dialogic/teste.dtl"
 }
 layout/style_directory={
-"": "res://New_File.tres",
-"New_File": "res://New_File.tres"
+"": "res://addons/dialogic/my_default_style_.tres",
+"my_default_style_": "res://addons/dialogic/my_default_style_.tres",
+"passado": "res://dialogic/passado.tres"
 }
 variables={
 "escovou_dentes": false
 }
-layout/style_list=["res://New_File.tres"]
-layout/default_style="res://New_File.tres"
+layout/style_list=["res://addons/dialogic/my_default_style_.tres", "res://dialogic/passado.tres"]
+layout/default_style="res://addons/dialogic/my_default_style_.tres"
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1
@@ -143,6 +149,11 @@ dialogic_default_action={
 quit={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+open_popup={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194306,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

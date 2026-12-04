@@ -12111,4 +12111,6 @@ shape = SubResource("RectangleShape2D_eqrk4")
 [node name="pause_menu" parent="." unique_id=1739995433 instance=ExtResource("22_rmk4j")]
 layer = 10
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=735572384]
+
 [connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]

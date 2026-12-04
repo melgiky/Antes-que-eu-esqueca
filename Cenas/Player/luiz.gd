@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 
 @export var speed := 80.0
@@ -6,11 +7,6 @@ extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-@onready var ground: TileMapLayer = $"../../piso"
-
-@export var intervalo_passos: float = 0.35
-
-var tempo_passo: float = 0.0
 var can_move := true
 
 var last_direction := Vector2.DOWN
@@ -20,14 +16,19 @@ var bob_time := 0.0
 
 func _ready() -> void:
 	sprite_base_position = animated_sprite.position
+	animated_sprite.play("idle_down")
 
 
 func _physics_process(delta: float) -> void:
 
 	if not can_move:
-		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+		velocity = velocity.move_toward(
+			Vector2.ZERO,
+			friction * delta
+		)
+
 		move_and_slide()
-		update_animation(Vector2.ZERO, delta)
+		update_animation(delta)
 		return
 
 	var input_direction := Input.get_vector(
@@ -55,10 +56,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	update_animation(input_direction, delta)
+	update_animation(delta)
 
 
-func update_animation(direction: Vector2, delta: float) -> void:
+func update_animation(delta: float) -> void:
 
 	# -------------------------
 	# PARADO
@@ -68,20 +69,19 @@ func update_animation(direction: Vector2, delta: float) -> void:
 
 		bob_time = 0.0
 
-		# Volta suavemente para a posição original
 		animated_sprite.position = animated_sprite.position.lerp(
 			sprite_base_position,
 			12.0 * delta
 		)
 
-		if last_direction.y > 0:
-			animated_sprite.play("idle_down")
+		if last_direction.y > 0.3:
+			play_animation("idle_down")
 
-		elif last_direction.y < 0:
-			animated_sprite.play("idle_up")
+		elif last_direction.y < -0.3:
+			play_animation("idle_up")
 
 		else:
-			animated_sprite.play("idle_side")
+			play_animation("idle_side")
 
 		return
 
@@ -90,22 +90,18 @@ func update_animation(direction: Vector2, delta: float) -> void:
 	# ANDANDO
 	# -------------------------
 
-	# Decide qual eixo tem prioridade
 	if abs(velocity.x) > abs(velocity.y):
 
-		animated_sprite.play("walk_side")
+		play_animation("walk_side")
 
-		if velocity.x > 0:
-			animated_sprite.flip_h = false
-		else:
-			animated_sprite.flip_h = true
+		animated_sprite.flip_h = velocity.x < 0
 
 	else:
 
 		if velocity.y > 0:
-			animated_sprite.play("walk_down")
+			play_animation("walk_down")
 		else:
-			animated_sprite.play("walk_up")
+			play_animation("walk_up")
 
 
 	# -------------------------
@@ -120,4 +116,10 @@ func update_animation(direction: Vector2, delta: float) -> void:
 		0,
 		bob
 	)
-	
+
+
+# Evita reiniciar a animação desnecessariamente
+func play_animation(anim_name: String) -> void:
+
+	if animated_sprite.animation != anim_name:
+		animated_sprite.play(anim_name)

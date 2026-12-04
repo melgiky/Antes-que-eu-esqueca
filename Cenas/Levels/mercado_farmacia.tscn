@@ -2972,7 +2972,7 @@ texture = ExtResource("6_33pkx")
 sources/0 = SubResource("TileSetAtlasSource_kvxm6")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s20dg"]
-size = Vector2(140, 56)
+size = Vector2(140, 100)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7dk4o"]
 texture = ExtResource("2_sqibl")
@@ -4087,9 +4087,12 @@ radius = 25.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_m4kfx"]
 font = ExtResource("12_ae7sk")
-font_size = 25
+font_size = 20
 outline_size = 9
 outline_color = Color(0.22745098, 0.22745098, 0.3137255, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jd3n0"]
+size = Vector2(142, 20)
 
 [node name="mercado_farmacia" type="Node2D" unique_id=1139128123]
 script = ExtResource("1_7p6t8")
@@ -4158,7 +4161,7 @@ color = Color(0.22745098, 0.22745098, 0.3137255, 1)
 [node name="saida" type="Area2D" parent="." unique_id=1064734213]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="saida" unique_id=841899111]
-position = Vector2(-53, 156)
+position = Vector2(-53, 134)
 shape = SubResource("RectangleShape2D_s20dg")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1722764666]
@@ -4171,13 +4174,13 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAD9//n/AAAHADwAAAD+//n/AAAGAEAAAAAAAPn/AAAGADwAAAABAPn/AAAEADwAAAD+//j/AAAGAD8AAAABAPX/AAAPACoAAAABAPb/AAAPACsAAAAAAPX/AAAOACoAAAAAAPb/AAAOACsAAAAFAPb/AAAJACgAAAAFAPf/AAAJACkAAAACAPb/AAAJACoAAAACAPf/AAAJACsAAAADAPb/AAAHADEAAAADAPf/AAAHADIAAAAEAPb/AAAIADEAAAAEAPf/AAAIADIAAAAAAPf/AAAMADUAAAABAPf/AAANADUAAAD1//7/AAALABAAAAD1/wAAAAAMABIAAAAFAP//AAACABEAAAAFAP7/AAACABAAAAAFAAAAAAACABIAAAD1////AAAMABYAAAAFAPz/AAADABUAAAAFAPv/AAADABMAAAAFAP3/AAADABIAAAD2//b/AAAIABsAAAD1//b/AAAIAB0AAAD5//X/AAAPACoAAAD5//b/AAAPACsAAAAAAPH/AAAAACcAAAAAAPL/AAAAACgAAAABAPH/AAAEACcAAAABAPL/AAAEACgAAAACAPL/AAADACgAAAACAPH/AAADACcAAAD6//n/AAAJABQAAAD5//n/AAAIABQAAAD5//z/AAAIABQAAAD6//z/AAAJABQAAAA=")
 tile_set = SubResource("TileSet_a7wnu")
 
-[node name="prateleira1" type="Node2D" parent="." unique_id=89376520]
+[node name="leite" type="Node2D" parent="." unique_id=89376520]
 position = Vector2(-161, 7)
 script = ExtResource("10_m4kfx")
 
-[node name="InteractionArea" parent="prateleira1" unique_id=1968524516 instance=ExtResource("10_kvxm6")]
+[node name="InteractionArea" parent="leite" unique_id=1968524516 instance=ExtResource("10_kvxm6")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="prateleira1/InteractionArea" unique_id=173955844]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leite/InteractionArea" unique_id=173955844]
 shape = SubResource("CircleShape2D_s20dg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1491484279]
@@ -4185,15 +4188,19 @@ shape = SubResource("CircleShape2D_s20dg")
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=626735384]
 visible = false
 z_index = 6
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -130.0
-offset_top = 15.0
-offset_right = -17.0
-offset_bottom = 39.0
-grow_horizontal = 0
+offset_left = 16.0
+offset_top = 90.0
+offset_right = 129.0
+offset_bottom = 114.0
 text = "Você coletou"
 label_settings = SubResource("LabelSettings_m4kfx")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=953528987]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1955262458]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=273509575]
+position = Vector2(-52, 142)
+shape = SubResource("RectangleShape2D_jd3n0")
+
+[connection signal="body_shape_entered" from="saida" to="." method="_on_saida_body_shape_entered"]

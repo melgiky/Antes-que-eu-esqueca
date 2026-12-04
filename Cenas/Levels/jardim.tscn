@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bdkhna0ym5k04" path="res://Cenas/Player/Player.tscn" id="6_8dr38"]
 [ext_resource type="PackedScene" uid="uid://cph7mr5vpmb6c" path="res://Cenas/Outros/objectives_ui.tscn" id="8_w2v5x"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rq1sp"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b43nv"]
 texture = ExtResource("1_uojed")
 0:0/0 = 0
 1:0/0 = 0
@@ -236,7 +236,7 @@ texture = ExtResource("1_uojed")
 12:15/0 = 0
 13:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sf44a"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1wavt"]
 texture = ExtResource("2_b43nv")
 1:1/0 = 0
 2:1/0 = 0
@@ -513,7 +513,7 @@ texture = ExtResource("2_b43nv")
 5:25/0 = 0
 12:25/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5xh0n"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vu2r4"]
 texture = ExtResource("3_1wavt")
 0:0/0 = 0
 1:0/0 = 0
@@ -613,7 +613,7 @@ texture = ExtResource("3_1wavt")
 2:14/0 = 0
 3:14/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_86s7o"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c8kn2"]
 texture = ExtResource("4_vu2r4")
 3:0/0 = 0
 4:0/0 = 0
@@ -889,7 +889,7 @@ texture = ExtResource("4_vu2r4")
 8:20/0 = 0
 9:20/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8dr38"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_epdjd"]
 texture = ExtResource("5_ynbje")
 2:1/0 = 0
 3:1/0 = 0
@@ -1562,13 +1562,13 @@ texture = ExtResource("5_ynbje")
 [sub_resource type="TileSet" id="TileSet_mgxq3"]
 custom_data_layer_0/name = "surface"
 custom_data_layer_0/type = 4
-sources/1 = SubResource("TileSetAtlasSource_sf44a")
-sources/2 = SubResource("TileSetAtlasSource_5xh0n")
-sources/0 = SubResource("TileSetAtlasSource_rq1sp")
-sources/3 = SubResource("TileSetAtlasSource_86s7o")
-sources/4 = SubResource("TileSetAtlasSource_8dr38")
+sources/1 = SubResource("TileSetAtlasSource_1wavt")
+sources/2 = SubResource("TileSetAtlasSource_vu2r4")
+sources/0 = SubResource("TileSetAtlasSource_b43nv")
+sources/3 = SubResource("TileSetAtlasSource_c8kn2")
+sources/4 = SubResource("TileSetAtlasSource_epdjd")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71t4b"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rqxa4"]
 texture = ExtResource("5_ynbje")
 2:1/0 = 0
 3:1/0 = 0
@@ -2239,9 +2239,9 @@ texture = ExtResource("5_ynbje")
 9:55/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_s20dg"]
-sources/0 = SubResource("TileSetAtlasSource_71t4b")
+sources/0 = SubResource("TileSetAtlasSource_rqxa4")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynbje"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_61vhh"]
 texture = ExtResource("5_ynbje")
 2:1/0 = 0
 3:1/0 = 0
@@ -2929,7 +2929,7 @@ texture = ExtResource("5_ynbje")
 
 [sub_resource type="TileSet" id="TileSet_syayu"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_ynbje")
+sources/0 = SubResource("TileSetAtlasSource_61vhh")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1c6yc"]
 
@@ -3342,5 +3342,4 @@ z_as_relative = false
 y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-49, -16)
-tile_map_data = PackedByteArray("AAAgAAkAAAALAAIAAAAgAAoAAAALAAIAAAAgAAsAAAALAAIAAAAgAAwAAAALAAIAAAAgAA0AAAALAAIAAAAgAA4AAAALAAIAAAAgAA8AAAALAAIAAAAgABAAAAALAAIAAAAgABEAAAALAAIAAAAgABIAAAALAAIAAAAgABMAAAALAAIAAAAgABQAAAALAAIAAAAgABUAAAALAAIAAAAgABYAAAALAAIAAAAgABcAAAALAAIAAAAgABgAAAALAAIAAAAgABkAAAALAAIAAAA=")
 tile_set = SubResource("TileSet_b43nv")
